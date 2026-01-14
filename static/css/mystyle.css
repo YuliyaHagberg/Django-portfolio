@@ -1,0 +1,19 @@
+h1 {
+    color:brown;
+    font-size:larger;
+}
+
+h2 {
+    color:brown;
+    font-size:large;
+}
+
+img {
+    border:darkgreen;
+    border-style: dotted;
+}
+
+body {
+    background-color: bisque;
+}
+

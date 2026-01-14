@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/mystyle.css' %}">
+{% endblock %}
+
+{% block body_block %}
+<h1>{{ welcome }}</h1>
+<p><strong>Course name:</strong> {{ course_name }}. There are <strong>{{ students_today }}</strong> students today.</p>
+<p>And my name is <strong>{{ my_name }}.</strong></p>
+<h2>Here are some cute frogs to lift your spirit!</h2>
+<img src="{% static "images/frogs.jpg" %}" alt="Something went wrong" width="300">
+
+<h2>Here are some access records:</h2>
+<div class="django">
+    {% if access_records %}
+    <table>
+        <thead>
+            <tr>
+                <th>Website</th>
+                <th>Date accessed</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rec in access_records %}
+            <tr>
+                <td>{{ rec.name }}</td>
+                <td>{{ rec.date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No access records found!</p>
+    {% endif %}
+</div>
+
+{% endblock %}

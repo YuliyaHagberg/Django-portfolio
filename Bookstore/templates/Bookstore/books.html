@@ -1,0 +1,13 @@
+{% extends "bookstore/bookstore_base.html" %}
+
+{% block bookstore_content %}
+<h1>Available Books</h1>
+<p>There are {{ books|length }} available books.</p>
+
+<ul class="list-group">
+{% for book in books %}
+  <li class="list-group-item">{{ book }}</li>
+{% endfor %}
+</ul>
+
+{% endblock %}

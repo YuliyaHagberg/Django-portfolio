@@ -1,0 +1,21 @@
+{% extends "employeeportal/portal_base.html" %}
+
+{% block portal_content %}
+
+<div class="jumbotron">
+    {% if registered %}
+    <h1>Welcome! Your employee account has been created.</h1>
+    {% else %}
+    <h1>Welcome to Employee Onboarding Portal!</h1>
+    <p>Fill out the form below to register a new employee.</p>
+
+    <form enctype="multipart/form-data" method="POST">
+        {% csrf_token %}
+        {{ register_form.as_p }}
+        {{ profile_form.as_p}}
+        <input type="submit" class="btn btn-primary" value="Register">
+    </form>
+    {% endif %}
+</div>
+
+{% endblock %}
