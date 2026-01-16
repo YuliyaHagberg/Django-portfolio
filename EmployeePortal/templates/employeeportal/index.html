@@ -1,0 +1,35 @@
+{% extends "employeeportal/portal_base.html" %}
+
+{% block portal_content %}
+
+<div class="container mt-4">
+    <h1>Employee Profile</h1>
+    {% if profile.profile_pic %}
+        <img src="{{ profile.profile_pic.url }}" class="img-thumbnail mb-3" width="150">
+    {% else %}
+        <p>No profile picture uploaded.</p>
+    {% endif %}
+
+    <p><strong>Username:</strong> {{ profile.user.username }}</p>
+    <p><strong>Email:</strong> {{ profile.user.email }}</p>
+
+    <p><strong>Portfolio:</strong>
+        {% if profile.portfolio_link %}
+            <a href="{{ profile.portfolio_link }}" target="_blank">{{ profile.portfolio_link }}</a>
+        {% else %}
+            <p>-</p>
+        {% endif %}
+    </p>
+
+    <p><strong>LinkedIn:</strong>
+        {% if profile.linkedin %}
+            <a href="{{ profile.linkedin }}" target="_blank">
+                {{ profile.linkedin }}
+            </a>
+        {% else %}
+            <p>-</p>
+        {% endif %}
+    </p>
+</div>
+
+{% endblock %}
